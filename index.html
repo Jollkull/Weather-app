@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Global Weather | 3D Interactive</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="//unpkg.com/globe.gl"></script>
+  </head>
+
+  <body>
+    <div id="globeViz"></div>
+
+    <main class="app-interface">
+      <header class="app-header">
+        <div class="brand">
+          <h1 class="brand__title">
+            Weather<span class="brand__accent">Globe</span>
+          </h1>
+          <p class="brand__tagline">Real-time planetary data</p>
+        </div>
+
+        <div class="search-container">
+          <div class="search-bar">
+            <input
+              type="text"
+              class="search-bar__input"
+              placeholder="Search location..."
+              autocomplete="off"
+            />
+            <button class="search-bar__button" aria-label="Search">🔍</button>
+          </div>
+          <div class="suggestions-dropdown"></div>
+        </div>
+      </header>
+
+      <section class="content-overlay">
+        <article class="weather-card weather-card--hidden">
+          <button class="weather-card__close" aria-label="Close">
+            &times;
+          </button>
+
+          <div class="weather-card__header">
+            <div class="weather-card__icon-wrapper"></div>
+            <h2 class="weather-card__location">---</h2>
+          </div>
+
+          <div class="weather-card__body">
+            <div class="weather-card__temp">
+              <span class="weather-card__temp-val">--</span
+              ><span class="weather-card__unit">°C</span>
+            </div>
+            <p class="weather-card__desc">---</p>
+          </div>
+
+          <footer class="weather-card__footer">
+            <div class="stat">
+              <span class="stat__label">Humidity</span>
+              <span class="stat__value stat__value--humidity">--%</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">Wind Speed</span>
+              <span class="stat__value"
+                ><span class="stat__value--wind">--</span> m/s</span
+              >
+            </div>
+          </footer>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
